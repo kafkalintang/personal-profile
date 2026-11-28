@@ -97,7 +97,7 @@ const revealVariants = {
     transition: {
       duration: 0.7,
       delay: i * 0.12,
-      ease: [0.25, 0.1, 0.25, 1],
+      ease: [0.25, 0.1, 0.25, 1] as const,
     },
   }),
 };
@@ -115,7 +115,7 @@ const staggerItem = {
     opacity: 1,
     y: 0,
     scale: 1,
-    transition: { duration: 0.6, ease: [0.25, 0.1, 0.25, 1] },
+    transition: { duration: 0.6, ease: [0.25, 0.1, 0.25, 1] as const },
   },
 };
 
@@ -180,7 +180,7 @@ export default function AboutPage() {
             initial="hidden"
             animate="visible"
             variants={staggerContainer}
-            className="z-10 relative pointer-events-none"
+            className="z-10 relative"
           >
             <motion.div
               variants={staggerItem}
@@ -203,7 +203,7 @@ export default function AboutPage() {
               variants={staggerItem}
               className="text-lg md:text-xl text-slate-600 mt-8 leading-8 max-w-2xl"
             >
-              I'm Lintang Maharani, a Software Engineer who enjoys exploring
+              I&apos;m Lintang Maharani, a Software Engineer who enjoys exploring
               technology, creating things, and figuring out how ideas
               can become something real.
             </motion.p>
@@ -214,13 +214,13 @@ export default function AboutPage() {
             >
               Somewhere between writing code, learning new technologies,
               making mistakes, and starting over again, I found myself
-              enjoying the process of building things. And I'm still
+              enjoying the process of building things. And I&apos;m still
               discovering where that journey will take me.
             </motion.p>
 
             <motion.div
               variants={staggerItem}
-              className="flex flex-wrap items-center gap-4 mt-9 pointer-events-auto"
+              className="flex flex-wrap items-center gap-4 mt-9"
             >
               <a
                 href="#my-story"
@@ -259,7 +259,7 @@ export default function AboutPage() {
               <motion.div
                 initial={{ opacity: 0, y: 80, rotate: -8 }}
                 animate={{ opacity: 1, y: 0, rotate: 0 }}
-                transition={{ duration: 1, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
+                transition={{ duration: 1, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] as const }}
                 style={{ transformOrigin: "top center", transformStyle: "preserve-3d" }}
                 className="relative flex flex-col items-center"
               >
@@ -416,21 +416,21 @@ export default function AboutPage() {
                 world of information technology.
               </motion.p>
               <motion.p variants={staggerItem}>
-                Currently, I'm pursuing a Diploma in Informatics Engineering at
-                Politeknik Negeri Batam. Throughout my academic journey, I've
+                Currently, I&apos;m pursuing a Diploma in Informatics Engineering at
+                Politeknik Negeri Batam. Throughout my academic journey, I&apos;ve
                 been exploring programming, software development, databases, web
                 technologies, and different areas of computer science.
               </motion.p>
               <motion.p variants={staggerItem}>
                 Outside the classroom, I enjoy learning through personal
                 projects, organizations, internships, competitions, and new
-                experiences. I believe some of the most valuable lessons don't
+                experiences. I believe some of the most valuable lessons don&apos;t
                 always come from textbooks, but from actually trying, building,
                 collaborating, and making mistakes.
               </motion.p>
               <motion.p variants={staggerItem}>
-                I don't have everything figured out yet, and honestly, I think
-                that's part of the beauty of the journey. I'm here to learn,
+                I don&apos;t have everything figured out yet, and honestly, I think
+                that&apos;s part of the beauty of the journey. I&apos;m here to learn,
                 grow, experiment, and create opportunities for myself along the
                 way.
               </motion.p>
@@ -697,8 +697,8 @@ export default function AboutPage() {
               variants={staggerItem}
               className="text-3xl md:text-5xl font-semibold tracking-tight leading-tight text-slate-950 mt-6"
             >
-              I'm not just learning how to build software.
-              <span className="text-slate-400"> I'm learning how</span>
+              I&apos;m not just learning how to build software.
+              <span className="text-slate-400"> I&apos;m learning how</span>
               to build a life, too.
             </motion.h2>
             <motion.p
@@ -731,8 +731,8 @@ export default function AboutPage() {
                 Still learning. Still building.
               </h2>
               <p className="text-sm text-slate-500 leading-7 mt-4 max-w-xl">
-                Explore some of the things I've been working on and the ideas
-                I've turned into projects.
+                Explore some of the things I&apos;ve been working on and the ideas
+                I&apos;ve turned into projects.
               </p>
             </motion.div>
             <motion.div variants={staggerItem}>
