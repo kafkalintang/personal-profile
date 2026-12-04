@@ -37,7 +37,7 @@ export default function LoginPage() {
           BACKGROUND DESIGN (HANYA INI YANG DIUBAH)
           ========================================= */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        
+
         {/* Animated Gradient Blobs */}
         <div className="absolute -left-32 -top-32 h-[500px] w-[500px] rounded-full bg-gradient-to-br from-[#BAE6FD]/60 to-[#E0F2FE]/40 blur-3xl animate-blob-1" />
         <div className="absolute -bottom-40 -right-24 h-[600px] w-[600px] rounded-full bg-gradient-to-tl from-[#7DD3FC]/40 to-[#F0F9FF]/60 blur-3xl animate-blob-2" />
@@ -66,7 +66,7 @@ export default function LoginPage() {
           ========================================= */}
       <div className="relative z-10 mx-auto flex min-h-[calc(100vh-80px)] max-w-6xl items-center justify-center">
         <div className="grid w-full items-center gap-14 lg:grid-cols-2 lg:gap-20">
-          
+
           {/* Left illustration section */}
           <section className="relative hidden min-h-[560px] items-center justify-center lg:flex">
             <div className="absolute h-[420px] w-[420px] rounded-full bg-gradient-to-br from-sky-300/50 to-blue-300/40 blur-3xl" />
