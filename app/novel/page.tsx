@@ -10,6 +10,7 @@ import {
   BookMarked,
   Star,
   Quote,
+  MoveRight,
 } from "lucide-react";
 
 const novels = [
@@ -59,45 +60,44 @@ const featured = {
     "Di antara tugas kuliah, dunia teknologi, persahabatan, dan perasaan yang tidak pernah sederhana, ada tiga orang yang perlahan terjebak dalam cerita mereka sendiri. Sebuah cerita tentang cinta, salah paham, kecemburuan, dan hal-hal kecil yang justru membuat semuanya semakin rumit.",
 };
 
-const stats = [
-  { icon: BookMarked, label: "Stories", value: "4" },
-  { icon: Clock, label: "In Progress", value: "1" },
-  { icon: Star, label: "Genres", value: "5+" },
-];
-
-function BookCover({
-  cover,
-  title,
-  className = "",
-}: {
-  cover: string;
-  title: string;
-  className?: string;
-}) {
+function StatusBadge({ status }: { status: string }) {
+  const styles: Record<string, string> = {
+    Draft: "bg-amber-100 text-amber-800",
+    Concept: "bg-sky-100 text-sky-800",
+    "In Progress": "bg-emerald-100 text-emerald-800",
+  };
   return (
-    <div
-      className={`group/cover relative aspect-[3/4] overflow-hidden rounded-2xl bg-gradient-to-br from-slate-100 to-slate-200 shadow-lg ring-1 ring-slate-200/70 ${className}`}
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider ${
+        styles[status] ?? "bg-slate-100 text-slate-600"
+      }`}
     >
-      <Image
-        src={cover}
-        alt={`Cover novel ${title}`}
-        fill
-        priority
-        sizes="(max-width: 768px) 100vw, 400px"
-        className="object-cover transition-transform duration-700 ease-out group-hover/cover:scale-105"
-      />
-      <div className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover/cover:opacity-100" />
-    </div>
+      <span className="h-1.5 w-1.5 rounded-full bg-current opacity-80" />
+      {status}
+    </span>
   );
 }
 
-function ReadButton({ pdf }: { pdf: string }) {
+function ReadButton({
+  pdf,
+  variant = "dark",
+}: {
+  pdf: string;
+  variant?: "dark" | "light";
+}) {
+  const base =
+    "group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5";
+  const styles =
+    variant === "dark"
+      ? "bg-slate-900 text-white shadow-lg shadow-slate-900/20 hover:bg-slate-800 hover:shadow-xl"
+      : "bg-white text-slate-900 ring-1 ring-slate-200 hover:ring-slate-300 hover:shadow-lg";
+
   return (
     <a
       href={pdf}
       target="_blank"
       rel="noopener noreferrer"
-      className="group inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-3 text-sm font-medium text-white shadow-md shadow-slate-900/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-800 hover:shadow-lg hover:shadow-slate-900/20"
+      className={`${base} ${styles}`}
     >
       <BookOpen size={16} />
       Read Novel
@@ -109,197 +109,224 @@ function ReadButton({ pdf }: { pdf: string }) {
   );
 }
 
-function StatusBadge({ status }: { status: string }) {
-  const styles: Record<string, string> = {
-    Draft: "bg-amber-50 text-amber-700 ring-amber-200",
-    Concept: "bg-sky-50 text-sky-700 ring-sky-200",
-    "In Progress": "bg-emerald-50 text-emerald-700 ring-emerald-200",
-  };
-  const cls = styles[status] ?? "bg-slate-100 text-slate-600 ring-slate-200";
-  return (
-    <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset ${cls}`}
-    >
-      <span className="h-1.5 w-1.5 rounded-full bg-current opacity-70" />
-      {status}
-    </span>
-  );
-}
-
 export default function NovelPage() {
   return (
-    <main className="min-h-screen bg-white text-slate-900 antialiased selection:bg-slate-900 selection:text-white">
+    <main className="min-h-screen bg-[#fafaf9] text-slate-900 antialiased selection:bg-slate-900 selection:text-white">
 
-      {/* HERO */}
-      <section className="relative overflow-hidden border-b border-gray-100 bg-gradient-to-b from-white via-white to-slate-50/60">
-        {/* decorative blobs */}
-        <div className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-sky-100/60 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 left-0 h-72 w-72 rounded-full bg-purple-100/50 blur-3xl" />
-
-        <div className="relative mx-auto max-w-7xl px-6 py-20 md:px-12 md:py-28">
-          <div className="mb-6 flex items-center gap-2 text-sm text-slate-500">
-            <Library size={16} />
-            <span>Personal Literary Corner</span>
+      {/* ================= NAVBAR ================= */}
+      <header className="sticky top-0 z-50 border-b border-slate-200/60 bg-[#fafaf9]/80 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-12">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white">
+              <Library size={16} />
+            </div>
+            <span className="text-sm font-bold tracking-tight">Literary Corner</span>
           </div>
+          <nav className="hidden items-center gap-8 text-sm font-medium text-slate-500 md:flex">
+            <a href="#featured" className="transition hover:text-slate-900">Featured</a>
+            <a href="#collection" className="transition hover:text-slate-900">Collection</a>
+            <a href="#philosophy" className="transition hover:text-slate-900">About</a>
+          </nav>
+          <Link
+            href="/"
+            className="text-sm font-medium text-slate-500 transition hover:text-slate-900"
+          >
+            ← Back
+          </Link>
+        </div>
+      </header>
 
-          <div className="grid items-end gap-10 md:grid-cols-3">
-            <div className="md:col-span-2">
-              <p className="mb-4 text-sm font-medium uppercase tracking-[0.25em] text-slate-400">
-                Stories & Imagination
-              </p>
+      {/* ================= HERO ================= */}
+      <section className="relative overflow-hidden border-b border-slate-200/60 bg-[#fafaf9]">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 md:grid-cols-[1.15fr_0.85fr] md:gap-8 md:px-12 md:py-24">
+          <div>
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-medium text-slate-500 shadow-sm ring-1 ring-slate-200/70">
+              <Sparkles size={13} className="text-amber-500" />
+              Personal Literary Corner
+            </div>
 
-              <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl">
-                Stories I write,
-                <br />
-                <span className="bg-gradient-to-r from-slate-400 to-slate-600 bg-clip-text text-transparent">
-                  worlds I imagine.
-                </span>
-              </h1>
+            <h1 className="text-[2.75rem] font-black leading-[0.95] tracking-tight md:text-7xl">
+              Stories I write,
+              <br />
+              <span className="text-slate-300">worlds I imagine.</span>
+            </h1>
 
-              <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600 md:text-lg">
-                A small collection of stories, fictional worlds, unfinished
-                thoughts, and characters that once lived inside my imagination
-                and eventually found their way onto paper.
-              </p>
+            <p className="mt-8 max-w-xl text-base leading-8 text-slate-600 md:text-lg">
+              A small collection of stories, fictional worlds, unfinished
+              thoughts, and characters that once lived inside my imagination —
+              and eventually found their way onto paper.
+            </p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href="#featured"
-                  className="group inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-3 text-sm font-medium text-white shadow-md shadow-slate-900/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-800 hover:shadow-lg"
-                >
-                  Explore Stories
-                  <ArrowUpRight
-                    size={16}
-                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </a>
-                <a
-                  href="#collection"
-                  className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white/70 px-5 py-3 text-sm font-medium text-slate-700 backdrop-blur transition-all duration-300 hover:border-slate-300 hover:bg-white"
-                >
-                  The Collection
-                </a>
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <a
+                href="#featured"
+                className="group inline-flex items-center gap-2 rounded-full bg-slate-900 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-800"
+              >
+                Explore Stories
+                <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+              <div className="flex items-center gap-3 pl-2">
+                <div className="flex -space-x-2">
+                  {novels.slice(0, 3).map((n) => (
+                    <div key={n.id} className="relative h-8 w-8 overflow-hidden rounded-full border-2 border-white">
+                      <Image src={n.cover} alt={n.title} fill sizes="32px" className="object-cover" />
+                    </div>
+                  ))}
+                </div>
+                <p className="text-xs leading-tight text-slate-500">
+                  <span className="font-semibold text-slate-900">4 stories</span>
+                  <br />
+                  in the collection
+                </p>
               </div>
             </div>
+          </div>
 
-            {/* STATS */}
-            <div className="grid grid-cols-3 gap-3 md:grid-cols-1">
-              {stats.map((s) => {
-                const Icon = s.icon;
-                return (
-                  <div
-                    key={s.label}
-                    className="rounded-2xl border border-gray-200 bg-white/80 p-4 backdrop-blur transition hover:-translate-y-0.5 hover:shadow-md"
-                  >
-                    <Icon size={18} className="mb-2 text-slate-400" />
-                    <p className="text-2xl font-semibold tracking-tight">
-                      {s.value}
-                    </p>
-                    <p className="text-xs text-slate-500">{s.label}</p>
-                  </div>
-                );
-              })}
-            </div>
+          {/* Big stacked cover cluster */}
+          <div className="relative mx-auto h-[340px] w-full max-w-md md:h-[460px]">
+            {novels.map((n, i) => {
+              const offsets = [
+                "left-[2%] top-6 w-[52%] -rotate-6 z-10",
+                "left-[24%] top-0 w-[52%] rotate-2 z-20",
+                "right-[0%] top-10 w-[52%] rotate-8 z-30",
+              ];
+              return (
+                <div
+                  key={n.id}
+                  className={`absolute aspect-[3/4] overflow-hidden rounded-2xl shadow-2xl ring-1 ring-black/5 transition-all duration-500 hover:z-40 hover:scale-105 hover:rotate-0 ${offsets[i]}`}
+                >
+                  <Image
+                    src={n.cover}
+                    alt={`Cover ${n.title}`}
+                    fill
+                    sizes="(max-width: 768px) 50vw, 240px"
+                    className="object-cover"
+                  />
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* FEATURED NOVEL */}
-      <section
-        id="featured"
-        className="mx-auto max-w-7xl px-6 py-20 md:px-12 md:py-24"
-      >
-        <div className="mb-10 flex items-center gap-3">
-          <Sparkles size={18} className="text-slate-500" />
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-slate-500">
-            Featured Story
-          </p>
-          <div className="h-px flex-1 bg-gradient-to-r from-gray-200 to-transparent" />
-        </div>
-
-        <div className="grid items-center gap-12 md:grid-cols-2 md:gap-20">
-          {/* COVER */}
-          <div className="group relative mx-auto w-full max-w-sm">
-            <div className="absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-tr from-sky-100 via-transparent to-purple-100 opacity-60 blur-2xl transition-opacity duration-500 group-hover:opacity-90" />
-            <BookCover cover={featured.cover} title={featured.title} />
+      {/* ================= FEATURED ================= */}
+      <section id="featured" className="mx-auto max-w-7xl px-6 py-20 md:px-12 md:py-28">
+        <div className="grid items-center gap-14 md:grid-cols-[0.85fr_1.15fr] md:gap-20">
+          {/* Cover with editorial number */}
+          <div className="relative mx-auto w-full max-w-sm">
+            <div className="absolute -left-5 -top-5 z-10 flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-900 text-xl font-black text-white shadow-xl">
+              01
+            </div>
+            <div className="group relative overflow-hidden rounded-3xl shadow-2xl ring-1 ring-slate-200">
+              <div className="relative aspect-[3/4]">
+                <Image
+                  src={featured.cover}
+                  alt={`Cover ${featured.title}`}
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 100vw, 400px"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5 pt-16">
+                <p className="text-xs font-medium uppercase tracking-widest text-white/70">
+                  Featured Story
+                </p>
+                <p className="mt-1 text-lg font-bold text-white">
+                  {featured.title}
+                </p>
+              </div>
+            </div>
           </div>
 
-          {/* CONTENT */}
+          {/* Content */}
           <div>
             <div className="mb-5 flex flex-wrap items-center gap-3">
               <StatusBadge status={featured.status} />
-              <span className="text-sm text-slate-400">{featured.genre}</span>
+              <span className="text-sm font-medium text-slate-400">
+                {featured.genre}
+              </span>
             </div>
 
-            <h2 className="text-3xl font-semibold leading-tight tracking-tight md:text-4xl">
+            <h2 className="text-4xl font-black leading-[1.05] tracking-tight md:text-5xl">
               {featured.title}
             </h2>
 
-            <p className="mt-3 text-lg italic text-slate-500">
+            <p className="mt-4 text-xl italic text-slate-400">
               {featured.subtitle}
             </p>
 
-            <div className="my-7 h-px w-16 bg-gradient-to-r from-slate-400 to-slate-200" />
+            <div className="my-8 h-px w-20 bg-gradient-to-r from-slate-900 to-transparent" />
 
             <p className="text-base leading-8 text-slate-600">
               {featured.description}
             </p>
 
-            <div className="mt-8 flex items-center gap-4">
+            <div className="mt-10 flex flex-wrap items-center gap-5">
               <ReadButton pdf={featured.pdf} />
-              <span className="text-xs leading-6 text-slate-400">
-                Opens the novel in PDF format.
+              <span className="text-xs leading-5 text-slate-400">
+                Opens the novel
+                <br />
+                in PDF format.
               </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* OTHER NOVELS */}
-      <section
-        id="collection"
-        className="border-t border-gray-100 bg-gray-50/70"
-      >
-        <div className="mx-auto max-w-7xl px-6 py-20 md:px-12 md:py-24">
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p className="mb-3 text-sm font-medium uppercase tracking-[0.2em] text-slate-400">
-                The Collection
+      {/* ================= COLLECTION ================= */}
+      <section id="collection" className="border-y border-slate-200/60 bg-white">
+        <div className="mx-auto max-w-7xl px-6 py-20 md:px-12 md:py-28">
+          <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-slate-400">
+                <BookMarked size={14} /> The Collection
               </p>
-              <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
+              <h2 className="text-4xl font-black tracking-tight md:text-5xl">
                 Other stories
               </h2>
-              <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600">
+              <p className="mt-5 text-base leading-7 text-slate-600">
                 Stories that are still growing, waiting to be finished, or
                 simply written because some ideas deserve their own world.
               </p>
             </div>
-            <div className="text-sm text-slate-400">
-              {novels.length} stories in collection
+            <div className="flex items-center gap-2 rounded-full bg-slate-50 px-4 py-2 text-sm font-medium text-slate-500 ring-1 ring-slate-200">
+              <Clock size={14} />
+              {novels.length} in progress & drafts
             </div>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {novels.map((novel) => (
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {novels.map((novel, idx) => (
               <article
                 key={novel.id}
-                className="group flex flex-col rounded-2xl border border-gray-200 bg-white p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-slate-300 hover:shadow-xl hover:shadow-slate-900/5"
+                className="group flex flex-col overflow-hidden rounded-3xl bg-[#fafaf9] ring-1 ring-slate-200/70 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-slate-900/10 hover:ring-slate-300"
               >
-                <BookCover
-                  cover={novel.cover}
-                  title={novel.title}
-                  className="rounded-xl"
-                />
-
-                <div className="mt-6 flex flex-1 flex-col">
-                  <div className="mb-3 flex flex-wrap items-center gap-2">
-                    <StatusBadge status={novel.status} />
-                    <span className="text-xs text-slate-400">
-                      {novel.genre}
-                    </span>
+                {/* Cover with index overlay */}
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <Image
+                    src={novel.cover}
+                    alt={`Cover ${novel.title}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 400px"
+                    className="object-cover object-top transition-transform duration-700 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+                  <div className="absolute left-5 top-5 flex h-9 w-9 items-center justify-center rounded-xl bg-white/95 text-sm font-black text-slate-900 backdrop-blur">
+                    {String(idx + 2).padStart(2, "0")}
                   </div>
+                  <div className="absolute bottom-4 left-5">
+                    <StatusBadge status={novel.status} />
+                  </div>
+                </div>
 
-                  <h3 className="text-xl font-semibold leading-snug transition-colors group-hover:text-slate-700">
+                {/* Body */}
+                <div className="flex flex-1 flex-col p-6">
+                  <span className="mb-3 text-[11px] font-bold uppercase tracking-widest text-slate-400">
+                    {novel.genre}
+                  </span>
+
+                  <h3 className="text-2xl font-bold leading-tight tracking-tight">
                     {novel.title}
                   </h3>
 
@@ -307,12 +334,15 @@ export default function NovelPage() {
                     {novel.subtitle}
                   </p>
 
-                  <p className="mt-4 flex-1 text-sm leading-7 text-slate-600">
+                  <p className="mt-5 flex-1 text-sm leading-7 text-slate-600">
                     {novel.description}
                   </p>
 
-                  <div className="mt-6">
-                    <ReadButton pdf={novel.pdf} />
+                  <div className="mt-7 flex items-center justify-between border-t border-slate-200 pt-5">
+                    <ReadButton pdf={novel.pdf} variant="light" />
+                    <span className="text-xs font-medium text-slate-400">
+                      PDF
+                    </span>
                   </div>
                 </div>
               </article>
@@ -321,50 +351,71 @@ export default function NovelPage() {
         </div>
       </section>
 
-      {/* WRITING PHILOSOPHY */}
-      <section className="relative overflow-hidden border-t border-gray-100 bg-white">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(148,163,184,0.08),transparent_60%)]" />
-        <div className="relative mx-auto max-w-7xl px-6 py-20 md:px-12 md:py-24">
-          <div className="mx-auto max-w-2xl text-center">
-            <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full border border-slate-200 bg-slate-50">
-              <Feather size={24} className="text-slate-500" />
-            </div>
+      {/* ================= PHILOSOPHY (dark editorial) ================= */}
+      <section id="philosophy" className="relative overflow-hidden bg-slate-900 text-white">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(56,189,248,0.15),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(168,85,247,0.12),transparent_55%)]" />
+        <div className="relative mx-auto max-w-4xl px-6 py-24 text-center md:px-12 md:py-32">
+          <div className="mx-auto mb-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur">
+            <Feather size={22} className="text-white" />
+          </div>
 
-            <Quote size={20} className="mx-auto mb-4 text-slate-300" />
+          <Quote size={28} className="mx-auto mb-6 text-white/20" />
 
-            <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
-              Some stories are meant to be written.
-            </h2>
+          <h2 className="text-3xl font-black leading-tight tracking-tight md:text-5xl">
+            Some stories are
+            <br />
+            meant to be written.
+          </h2>
 
-            <p className="mt-6 text-base leading-8 text-slate-600">
-              Not every thought can be expressed out loud. Some find their way
-              into fictional characters, unexpected plot twists, conversations,
-              and stories that may never be perfect, but are worth telling
-              anyway.
-            </p>
+          <p className="mx-auto mt-8 max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
+            Not every thought can be expressed out loud. Some find their way
+            into fictional characters, unexpected plot twists, conversations,
+            and stories that may never be perfect, but are worth telling
+            anyway.
+          </p>
 
-            <p className="mt-4 text-sm italic text-slate-400">
-              Written with imagination, one story at a time.
-            </p>
+          <p className="mt-8 text-sm italic text-slate-500">
+            — Written with imagination, one story at a time.
+          </p>
+
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-6 text-sm text-slate-400">
+            <span className="flex items-center gap-2">
+              <BookMarked size={15} /> 4 stories
+            </span>
+            <span className="h-1 w-1 rounded-full bg-slate-600" />
+            <span className="flex items-center gap-2">
+              <Star size={15} /> 5+ genres
+            </span>
+            <span className="h-1 w-1 rounded-full bg-slate-600" />
+            <span className="flex items-center gap-2">
+              <Clock size={15} /> Always writing
+            </span>
           </div>
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="border-t border-gray-100 bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-8 text-center md:flex-row md:px-12 md:text-left">
-          <p className="text-sm text-slate-400">
+      {/* ================= FOOTER ================= */}
+      <footer className="bg-slate-900 text-white">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-white/10 px-6 py-8 text-center md:flex-row md:px-12 md:text-left">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10">
+              <Library size={14} />
+            </div>
+            <span className="text-sm font-semibold">Literary Corner</span>
+          </div>
+
+          <p className="text-sm text-slate-500">
             © {new Date().getFullYear()} Literary Corner. All rights reserved.
           </p>
 
           <Link
             href="/"
-            className="group inline-flex items-center gap-1.5 text-sm text-slate-500 transition hover:text-slate-900"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 transition hover:text-white"
           >
             Back to Personal Website
-            <ArrowUpRight
-              size={14}
-              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            <MoveRight
+              size={15}
+              className="transition-transform duration-300 group-hover:translate-x-1"
             />
           </Link>
         </div>
