@@ -22,43 +22,81 @@ const socialLinks = [
     handle: "Connect professionally",
     href: "https://www.linkedin.com/in/lintang-maharani-267036327/",
     icon: "linkedin",
+    brand: "#0a66c2",
+    bg: "linear-gradient(145deg, #3b94e8, #0a66c2)",
+    edge: "#084c92",
+    soft: "rgba(10,102,194,0.07)",
+    rim: "rgba(10,102,194,0.28)",
+    glow: "rgba(10,102,194,0.45)",
   },
   {
     name: "GitHub",
     handle: "Explore my repositories",
     href: "https://github.com/kafkalintang",
     icon: "github",
+    brand: "#24292f",
+    bg: "linear-gradient(145deg, #4b5563, #161b22)",
+    edge: "#010409",
+    soft: "rgba(36,41,47,0.06)",
+    rim: "rgba(36,41,47,0.28)",
+    glow: "rgba(36,41,47,0.45)",
   },
   {
     name: "Instagram",
     handle: "Follow my journey",
     href: "https://www.instagram.com/rhniirgr8/",
     icon: "instagram",
+    brand: "#dc2743",
+    bg: "linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)",
+    edge: "#a3144a",
+    soft: "rgba(220,39,67,0.06)",
+    rim: "rgba(220,39,67,0.28)",
+    glow: "rgba(220,39,67,0.45)",
   },
   {
     name: "X",
     handle: "Thoughts & updates",
     href: "https://x.com/raniinyourheart",
     icon: "x",
+    brand: "#0f1419",
+    bg: "linear-gradient(145deg, #3a3f45, #000000)",
+    edge: "#000000",
+    soft: "rgba(15,20,25,0.06)",
+    rim: "rgba(15,20,25,0.28)",
+    glow: "rgba(15,20,25,0.45)",
   },
   {
     name: "TikTok",
     handle: "Creative moments",
     href: "https://www.tiktok.com/@panggil.ajaranii",
     icon: "tiktok",
+    brand: "#fe2c55",
+    bg: "linear-gradient(145deg, #2e2e2e, #000000)",
+    edge: "#000000",
+    soft: "rgba(254,44,85,0.06)",
+    rim: "rgba(254,44,85,0.3)",
+    glow: "rgba(254,44,85,0.4)",
+    iconFx:
+      "drop-shadow(1.5px 1.5px 0 #fe2c55) drop-shadow(-1.5px -1.5px 0 #25f4ee)",
   },
   {
     name: "Discord",
     handle: "Let's connect",
     href: "https://discord.com/users/1548602363995099268/",
     icon: "discord",
+    brand: "#5865f2",
+    bg: "linear-gradient(145deg, #7b86f6, #5865f2)",
+    edge: "#3c45a5",
+    soft: "rgba(88,101,242,0.07)",
+    rim: "rgba(88,101,242,0.3)",
+    glow: "rgba(88,101,242,0.45)",
   },
 ];
 
 function SocialIcon({ name }: { name: string }) {
   const common = {
-    width: 22,
-    height: 22,
+    width: 24,
+    height: 24,
     viewBox: "0 0 24 24",
     fill: "none",
     xmlns: "http://www.w3.org/2000/svg",
@@ -139,12 +177,12 @@ function SocialIcon({ name }: { name: string }) {
       );
 
     default:
-      return <Globe size={22} />;
+      return <Globe size={24} />;
   }
 }
 
 /* ------------------------------------------------------------------ */
-/* 3D STYLES (hanya memakai palet slate / putih yang sudah ada)        */
+/* 3D STYLES                                                           */
 /* ------------------------------------------------------------------ */
 const css = `
 /* ---------- Entrance ---------- */
@@ -300,25 +338,49 @@ const css = `
     inset 0 1px 0 #ffffff;
 }
 
-/* ---------- 3D link buttons ---------- */
-.c3d-link {
+/* ---------- Brand social cards ---------- */
+.c3d-social {
   background: #ffffff;
+  border: 1px solid #e2e8f0;
   box-shadow:
-    0 4px 0 #e2e8f0,
+    0 4px 0 var(--rim),
     0 12px 20px -10px rgba(15,23,42,.2);
-  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease,
+    border-color .2s ease,
+    background .2s ease;
 }
-.c3d-link:hover {
+.c3d-social:hover {
   transform: translateY(-4px);
+  border-color: var(--brand);
+  background: linear-gradient(180deg, #ffffff 30%, var(--soft));
   box-shadow:
-    0 8px 0 #cbd5e1,
-    0 22px 28px -12px rgba(15,23,42,.28);
+    0 8px 0 var(--rim),
+    0 22px 30px -12px var(--glow);
 }
-.c3d-link:active {
+.c3d-social:active {
   transform: translateY(3px);
   box-shadow:
-    0 1px 0 #cbd5e1,
-    0 4px 8px -4px rgba(15,23,42,.2);
+    0 1px 0 var(--rim),
+    0 4px 8px -4px var(--glow);
+}
+.c3d-social-tile {
+  background: var(--bg);
+  color: #ffffff;
+  box-shadow:
+    0 4px 0 var(--edge),
+    0 10px 16px -6px var(--glow),
+    inset 0 1px 0 rgba(255,255,255,.35);
+  transition: transform .25s ease;
+}
+.c3d-social:hover .c3d-social-tile {
+  transform: translateY(-2px) scale(1.07) rotate(-4deg);
+}
+.c3d-social-arrow { transition: transform .2s ease, color .2s ease; }
+.c3d-social:hover .c3d-social-arrow {
+  color: var(--brand);
+  transform: translate(2px, -2px);
 }
 
 /* ---------- 3D dark button ---------- */
@@ -386,7 +448,8 @@ const css = `
   .c3d-reveal, .c3d-scene, .c3d-cube, .c3d-cube-shadow, .c3d-ping {
     animation: none !important;
   }
-  .c3d-card, .c3d-link, .c3d-btn, .c3d-pill, .c3d-field {
+  .c3d-card, .c3d-social, .c3d-social-tile, .c3d-social-arrow,
+  .c3d-btn, .c3d-pill, .c3d-field {
     transition: none !important;
   }
 }
@@ -664,26 +727,44 @@ export default function ContactPage() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="c3d-link group flex items-center gap-4 p-4 border border-slate-200 rounded-2xl hover:border-slate-400"
+                    className="c3d-social group flex flex-col gap-4 p-4 rounded-2xl"
+                    style={
+                      {
+                        "--brand": social.brand,
+                        "--bg": social.bg,
+                        "--edge": social.edge,
+                        "--soft": social.soft,
+                        "--rim": social.rim,
+                        "--glow": social.glow,
+                      } as React.CSSProperties
+                    }
                   >
-                    <div className="c3d-tile w-11 h-11 rounded-xl flex items-center justify-center text-slate-700 group-hover:!bg-none group-hover:!bg-slate-900 group-hover:text-white transition-colors duration-300 shrink-0">
-                      <SocialIcon name={social.icon} />
+                    <div className="flex items-start justify-between">
+                      <div
+                        className="c3d-social-tile w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
+                        style={
+                          "iconFx" in social && social.iconFx
+                            ? { filter: social.iconFx }
+                            : undefined
+                        }
+                      >
+                        <SocialIcon name={social.icon} />
+                      </div>
+
+                      <span className="c3d-social-arrow text-slate-400">
+                        <ArrowUpRight size={18} />
+                      </span>
                     </div>
 
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-slate-900">
+                    <div>
+                      <p className="text-sm font-semibold text-slate-900">
                         {social.name}
                       </p>
 
-                      <p className="text-xs text-slate-400 mt-1 truncate">
+                      <p className="text-xs text-slate-500 mt-1 leading-5">
                         {social.handle}
                       </p>
                     </div>
-
-                    <ArrowUpRight
-                      size={16}
-                      className="text-slate-400 group-hover:text-slate-900 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0"
-                    />
                   </a>
                 ))}
               </div>
