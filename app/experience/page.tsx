@@ -14,6 +14,8 @@ import {
   Sparkles,
   Headphones,
   Wrench,
+  Presentation,
+  Globe,
 } from "lucide-react";
 
 const experiences = [
@@ -37,6 +39,24 @@ const experiences = [
   },
   {
     number: "02",
+    role: "Project Exhibitor / Participant",
+    organization: "International PBL Expo 2026",
+    type: "Exhibition & Competition",
+    period: "August 31 — September 2, 2026",
+    location: "Politeknik Negeri Batam",
+    description:
+      "Presented a web-based project at an international Project-Based Learning exhibition, showcasing technical work to a broader audience of academics, industry professionals, and fellow students from various institutions.",
+    contributions: [
+      "Presented a web-based project developed as part of the 4th-semester Project-Based Learning (PBL) program.",
+      "Showcased the website's features and functionality to expo visitors and evaluators.",
+      "Participated in the full series of International PBL Expo 2026 activities.",
+      "Engaged with international participants and exchanged ideas on project-based learning outcomes.",
+    ],
+    tags: ["Project Exhibition", "Presentation", "International Event", "PBL"],
+    icon: Presentation,
+  },
+  {
+    number: "03",
     role: "Remote Administrative & Customer Support",
     organization: "PT MULYA PERKASA ANUGERAH",
     type: "Remote Work",
@@ -55,7 +75,7 @@ const experiences = [
     icon: Headphones,
   },
   {
-    number: "03",
+    number: "04",
     role: "Programming Division Member",
     organization: "Batam Linux User Group (BLUG)",
     type: "Student Organization",
@@ -72,7 +92,7 @@ const experiences = [
     icon: Code2,
   },
   {
-    number: "04",
+    number: "05",
     role: "Student Member",
     organization:
       "ITERATI — The Institution of Engineering Technicians and Engineering Technologists",
@@ -90,7 +110,7 @@ const experiences = [
     icon: Wrench,
   },
   {
-    number: "05",
+    number: "06",
     role: "GDSC Member",
     organization: "Google for Developers Community",
     type: "Technology Community",
@@ -169,6 +189,10 @@ export default function ExperiencePage() {
         aria-hidden
         className="pointer-events-none absolute -top-20 -right-20 h-[400px] w-[400px] rounded-full bg-sky-200/40 blur-3xl z-0"
       />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute top-[40%] -left-32 h-[350px] w-[350px] rounded-full bg-indigo-200/30 blur-3xl z-0"
+      />
 
       {/* HERO */}
       <section className="relative max-w-7xl mx-auto px-6 md:px-12 pt-20 md:pt-28 pb-16 z-10">
@@ -221,6 +245,11 @@ export default function ExperiencePage() {
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 shadow-sm text-sm text-slate-600 hover:border-slate-300 transition-colors">
               <Code2 size={15} />
               Software & Technology
+            </div>
+
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 shadow-sm text-sm text-slate-600 hover:border-slate-300 transition-colors">
+              <Globe size={15} />
+              International Exposure
             </div>
           </motion.div>
         </motion.div>
@@ -344,12 +373,23 @@ export default function ExperiencePage() {
                       boxShadow: "0 24px 50px rgba(0,0,0,0.08)",
                     }}
                     transition={{ duration: 0.3 }}
-                    className="bg-white border border-slate-200 rounded-3xl p-7 md:p-9 hover:border-slate-300 transition-colors duration-300"
+                    className={`bg-white border rounded-3xl p-7 md:p-9 hover:border-slate-300 transition-colors duration-300 ${
+                      experience.organization === "International PBL Expo 2026"
+                        ? "border-sky-200/80 ring-1 ring-sky-100/60"
+                        : "border-slate-200"
+                    }`}
                   >
                     {/* TOP META */}
                     <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                       <div className="flex items-center gap-3">
-                        <span className="px-3 py-1.5 bg-slate-100 rounded-full text-xs font-medium text-slate-700 border border-slate-200/60">
+                        <span
+                          className={`px-3 py-1.5 rounded-full text-xs font-medium border ${
+                            experience.organization ===
+                            "International PBL Expo 2026"
+                              ? "bg-sky-50 text-sky-700 border-sky-200/60"
+                              : "bg-slate-100 text-slate-700 border-slate-200/60"
+                          }`}
+                        >
                           {experience.type}
                         </span>
                         <span className="text-xs tracking-widest text-slate-300 font-bold">
