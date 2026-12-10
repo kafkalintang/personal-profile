@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   ArrowUpRight,
   Mail,
@@ -143,6 +143,315 @@ function SocialIcon({ name }: { name: string }) {
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* 3D STYLES (hanya memakai palet slate / putih yang sudah ada)        */
+/* ------------------------------------------------------------------ */
+const css = `
+/* ---------- Entrance ---------- */
+@keyframes c3d-rise {
+  from { opacity: 0; transform: perspective(900px) translateY(42px) rotateX(14deg); }
+  to   { opacity: 1; transform: perspective(900px) translateY(0) rotateX(0deg); }
+}
+.c3d-reveal {
+  animation: c3d-rise .9s cubic-bezier(.2,.8,.2,1) both;
+  animation-delay: var(--d, 0s);
+}
+
+/* ---------- Extruded heading ---------- */
+.c3d-title {
+  text-shadow:
+    0 1px 0 #cbd5e1,
+    0 2px 0 #cbd5e1,
+    0 3px 0 #cbd5e1,
+    0 4px 0 #cbd5e1,
+    0 5px 0 #cbd5e1,
+    0 6px 0 #cbd5e1,
+    0 7px 0 #cbd5e1,
+    0 8px 0 #cbd5e1,
+    0 20px 24px rgba(15,23,42,.22);
+}
+
+/* ---------- Perspective floor grid ---------- */
+.c3d-floor {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 380px;
+  perspective: 420px;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to top, #000 15%, transparent 95%);
+          mask-image: linear-gradient(to top, #000 15%, transparent 95%);
+}
+.c3d-floor-grid {
+  position: absolute;
+  left: -50%; right: -50%;
+  top: 0; bottom: -100%;
+  transform: rotateX(62deg);
+  transform-origin: 50% 0;
+  background-image:
+    linear-gradient(to right, rgba(148,163,184,.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148,163,184,.35) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* ---------- Rotating cube ---------- */
+.c3d-scene {
+  width: 140px; height: 140px;
+  perspective: 800px;
+  animation: c3d-float 6s ease-in-out infinite;
+}
+@keyframes c3d-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-16px); }
+}
+.c3d-cube {
+  position: relative;
+  width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  animation: c3d-spin 20s linear infinite;
+}
+@keyframes c3d-spin {
+  from { transform: rotateX(-22deg) rotateY(0deg); }
+  to   { transform: rotateX(-22deg) rotateY(360deg); }
+}
+.c3d-face {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255,255,255,.88);
+  border: 1px solid #cbd5e1;
+  border-radius: 22px;
+  color: #334155;
+  box-shadow: inset 0 0 36px rgba(148,163,184,.28);
+}
+.c3d-f-front  { transform: translateZ(70px); }
+.c3d-f-back   { transform: rotateY(180deg) translateZ(70px); }
+.c3d-f-right  { transform: rotateY(90deg) translateZ(70px); }
+.c3d-f-left   { transform: rotateY(-90deg) translateZ(70px); }
+.c3d-f-top    { transform: rotateX(90deg) translateZ(70px); }
+.c3d-f-bottom { transform: rotateX(-90deg) translateZ(70px); }
+.c3d-cube-shadow {
+  width: 130px; height: 26px;
+  margin: 46px auto 0;
+  border-radius: 50%;
+  background: rgba(15,23,42,.22);
+  filter: blur(14px);
+  animation: c3d-shadow 6s ease-in-out infinite;
+}
+@keyframes c3d-shadow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(.78); opacity: .6; }
+}
+
+/* ---------- Tilt cards ---------- */
+.c3d-wrap { perspective: 1200px; }
+.c3d-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .25s ease-out, box-shadow .3s ease;
+  will-change: transform;
+}
+.c3d-card-light {
+  box-shadow:
+    0 1px 0 #ffffff inset,
+    0 2px 0 #e2e8f0,
+    0 4px 0 #f1f5f9,
+    0 24px 48px -18px rgba(15,23,42,.22),
+    0 8px 16px -8px rgba(15,23,42,.08);
+}
+.c3d-card-light:hover {
+  box-shadow:
+    0 1px 0 #ffffff inset,
+    0 2px 0 #e2e8f0,
+    0 4px 0 #f1f5f9,
+    0 36px 64px -20px rgba(15,23,42,.3),
+    0 12px 24px -10px rgba(15,23,42,.12);
+}
+.c3d-card-dark {
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.08) inset,
+    0 3px 0 #020617,
+    0 6px 0 #0f172a,
+    0 30px 56px -16px rgba(15,23,42,.55);
+}
+.c3d-glare {
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s ease;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,.7), transparent 55%);
+}
+.c3d-card-dark .c3d-glare {
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,.14), transparent 55%);
+}
+.c3d-card:hover .c3d-glare { opacity: 1; }
+
+/* depth layers for direct children of a tilt card */
+.c3d-z1 { transform: translateZ(14px); }
+.c3d-z2 { transform: translateZ(24px); }
+.c3d-z3 { transform: translateZ(36px); }
+
+/* ---------- 3D icon tile ---------- */
+.c3d-tile {
+  background: linear-gradient(145deg, #ffffff, #f1f5f9);
+  box-shadow:
+    0 2px 0 #cbd5e1,
+    0 8px 14px -6px rgba(15,23,42,.25),
+    inset 0 1px 0 #ffffff;
+}
+
+/* ---------- 3D link buttons ---------- */
+.c3d-link {
+  background: #ffffff;
+  box-shadow:
+    0 4px 0 #e2e8f0,
+    0 12px 20px -10px rgba(15,23,42,.2);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.c3d-link:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 8px 0 #cbd5e1,
+    0 22px 28px -12px rgba(15,23,42,.28);
+}
+.c3d-link:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 #cbd5e1,
+    0 4px 8px -4px rgba(15,23,42,.2);
+}
+
+/* ---------- 3D dark button ---------- */
+.c3d-btn {
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.12) inset,
+    0 6px 0 #020617,
+    0 16px 26px -8px rgba(15,23,42,.5);
+  transition: transform .15s ease, box-shadow .15s ease, background-color .2s ease;
+}
+.c3d-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.12) inset,
+    0 8px 0 #020617,
+    0 22px 30px -8px rgba(15,23,42,.55);
+}
+.c3d-btn:active {
+  transform: translateY(5px);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.12) inset,
+    0 1px 0 #020617,
+    0 4px 8px -2px rgba(15,23,42,.4);
+}
+
+/* ---------- Mini 3D pill link ---------- */
+.c3d-pill {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 4px 0 #cbd5e1, 0 12px 18px -10px rgba(15,23,42,.25);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.c3d-pill:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 0 #cbd5e1, 0 18px 24px -10px rgba(15,23,42,.3);
+}
+.c3d-pill:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #cbd5e1;
+}
+
+/* ---------- Inset inputs ---------- */
+.c3d-field {
+  box-shadow:
+    inset 0 2px 5px rgba(15,23,42,.07),
+    0 1px 0 #ffffff;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.c3d-field:focus {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 2px 5px rgba(15,23,42,.05),
+    0 10px 18px -10px rgba(15,23,42,.25);
+}
+
+/* ---------- Status ping ---------- */
+@keyframes c3d-ping {
+  0%   { transform: scale(1); opacity: .7; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+.c3d-ping { animation: c3d-ping 1.8s ease-out infinite; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .c3d-reveal, .c3d-scene, .c3d-cube, .c3d-cube-shadow, .c3d-ping {
+    animation: none !important;
+  }
+  .c3d-card, .c3d-link, .c3d-btn, .c3d-pill, .c3d-field {
+    transition: none !important;
+  }
+}
+`;
+
+/* ------------------------------------------------------------------ */
+/* TILT CARD                                                           */
+/* ------------------------------------------------------------------ */
+function TiltCard({
+  children,
+  className = "",
+  intensity = 6,
+  variant = "light",
+  delay = 0,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  intensity?: number;
+  variant?: "light" | "dark";
+  delay?: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    el.style.setProperty("--ry", `${(px - 0.5) * intensity * 2}deg`);
+    el.style.setProperty("--rx", `${(0.5 - py) * intensity * 2}deg`);
+    el.style.setProperty("--gx", `${px * 100}%`);
+    el.style.setProperty("--gy", `${py * 100}%`);
+  };
+
+  const handleLeave = () => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.setProperty("--rx", "0deg");
+    el.style.setProperty("--ry", "0deg");
+  };
+
+  return (
+    <div
+      className="c3d-wrap c3d-reveal"
+      style={{ ["--d" as string]: `${delay}s` }}
+    >
+      <div
+        ref={ref}
+        onMouseMove={handleMove}
+        onMouseLeave={handleLeave}
+        className={`c3d-card ${
+          variant === "dark" ? "c3d-card-dark" : "c3d-card-light"
+        } ${className}`}
+      >
+        <div className="c3d-glare" />
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* PAGE                                                                */
+/* ------------------------------------------------------------------ */
 export default function ContactPage() {
   const [form, setForm] = useState({
     name: "",
@@ -186,55 +495,100 @@ export default function ContactPage() {
     }
   };
 
+  const fieldClass =
+    "c3d-field w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-400 outline-none focus:border-slate-400 focus:bg-white";
+
   return (
-    <main className="min-h-screen bg-[#f8fafc]">
+    <main className="min-h-screen bg-[#f8fafc] overflow-x-hidden">
+      <style>{css}</style>
 
       {/* HERO */}
-      <section className="max-w-7xl mx-auto px-6 md:px-12 pt-20 pb-12">
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-slate-400 mb-6">
-            <MessageSquare size={15} />
-            Get in touch
+      <section className="relative overflow-hidden">
+        <div className="c3d-floor">
+          <div className="c3d-floor-grid" />
+        </div>
+
+        <div className="relative max-w-7xl mx-auto px-6 md:px-12 pt-20 pb-16 flex flex-col md:flex-row items-center justify-between gap-12">
+          <div className="max-w-3xl c3d-reveal">
+            <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-slate-400 mb-6">
+              <MessageSquare size={15} />
+              Get in touch
+            </div>
+
+            <h1 className="c3d-title text-5xl md:text-7xl font-semibold tracking-tight leading-tight text-slate-950">
+              Let's talk
+              <span className="text-slate-400">.</span>
+            </h1>
+
+            <p className="mt-8 text-base md:text-lg text-slate-500 leading-8 max-w-2xl">
+              Have an idea, opportunity, project, or simply want to connect?
+              My inbox is always open for meaningful conversations.
+            </p>
           </div>
 
-          <h1 className="text-5xl md:text-7xl font-semibold tracking-tight leading-tight text-slate-950">
-            Let's talk
-            <span className="text-slate-400">.</span>
-          </h1>
-
-          <p className="mt-6 text-base md:text-lg text-slate-500 leading-8 max-w-2xl">
-            Have an idea, opportunity, project, or simply want to connect?
-            My inbox is always open for meaningful conversations.
-          </p>
+          {/* 3D CUBE */}
+          <div
+            className="hidden md:block shrink-0 c3d-reveal"
+            style={{ ["--d" as string]: "0.2s" }}
+            aria-hidden="true"
+          >
+            <div className="c3d-scene">
+              <div className="c3d-cube">
+                <div className="c3d-face c3d-f-front">
+                  <Mail size={44} strokeWidth={1.5} />
+                </div>
+                <div className="c3d-face c3d-f-back">
+                  <Send size={44} strokeWidth={1.5} />
+                </div>
+                <div className="c3d-face c3d-f-right">
+                  <MessageSquare size={44} strokeWidth={1.5} />
+                </div>
+                <div className="c3d-face c3d-f-left">
+                  <MapPin size={44} strokeWidth={1.5} />
+                </div>
+                <div className="c3d-face c3d-f-top">
+                  <Code2 size={44} strokeWidth={1.5} />
+                </div>
+                <div className="c3d-face c3d-f-bottom">
+                  <BriefcaseBusiness size={44} strokeWidth={1.5} />
+                </div>
+              </div>
+            </div>
+            <div className="c3d-cube-shadow" />
+          </div>
         </div>
       </section>
 
       {/* CONTACT CONTENT */}
-      <section className="max-w-7xl mx-auto px-6 md:px-12 pb-24">
+      <section className="max-w-7xl mx-auto px-6 md:px-12 pb-24 pt-4">
         <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-8">
 
           {/* LEFT SIDE */}
           <div className="space-y-6">
 
             {/* CONTACT INFORMATION */}
-            <div className="bg-white border border-slate-200 rounded-3xl p-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
+            <TiltCard
+              className="bg-white border border-slate-200 rounded-3xl p-8"
+              intensity={5}
+              delay={0.1}
+            >
+              <p className="c3d-z1 text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
                 Contact information
               </p>
 
-              <h2 className="text-2xl font-semibold tracking-tight mt-4">
+              <h2 className="c3d-z2 text-2xl font-semibold tracking-tight mt-4">
                 Find me here.
               </h2>
 
-              <p className="text-sm text-slate-500 leading-7 mt-4">
+              <p className="c3d-z1 text-sm text-slate-500 leading-7 mt-4">
                 Feel free to reach out through email or connect with me
                 on professional platforms.
               </p>
 
               {/* EMAIL */}
-              <div className="mt-8">
+              <div className="c3d-z2 mt-8">
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
+                  <div className="c3d-tile w-11 h-11 rounded-xl flex items-center justify-center shrink-0">
                     <Mail size={19} className="text-slate-700" />
                   </div>
 
@@ -253,7 +607,7 @@ export default function ContactPage() {
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-900 transition mt-3"
+                      className="c3d-pill inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-900 rounded-lg px-3 py-1.5 mt-4"
                     >
                       {copied ? <Check size={14} /> : <Copy size={14} />}
                       {copied ? "Copied!" : "Copy email"}
@@ -263,9 +617,9 @@ export default function ContactPage() {
               </div>
 
               {/* LOCATION */}
-              <div className="mt-7">
+              <div className="c3d-z2 mt-7">
                 <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
+                  <div className="c3d-tile w-11 h-11 rounded-xl flex items-center justify-center shrink-0">
                     <MapPin size={19} className="text-slate-700" />
                   </div>
 
@@ -280,11 +634,15 @@ export default function ContactPage() {
                   </div>
                 </div>
               </div>
-            </div>
+            </TiltCard>
 
             {/* SOCIAL LINKS */}
-            <div className="bg-white border border-slate-200 rounded-3xl p-8">
-              <div>
+            <TiltCard
+              className="bg-white border border-slate-200 rounded-3xl p-8"
+              intensity={3}
+              delay={0.2}
+            >
+              <div className="c3d-z2">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
                   Social profiles
                 </p>
@@ -299,16 +657,16 @@ export default function ContactPage() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-7">
+              <div className="c3d-z1 grid grid-cols-1 sm:grid-cols-2 gap-4 mt-7">
                 {socialLinks.map((social) => (
                   <a
                     key={social.name}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-4 p-4 border border-slate-200 rounded-2xl hover:border-slate-400 hover:bg-slate-50 transition-all duration-300"
+                    className="c3d-link group flex items-center gap-4 p-4 border border-slate-200 rounded-2xl hover:border-slate-400"
                   >
-                    <div className="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700 group-hover:bg-slate-900 group-hover:text-white transition-all duration-300 shrink-0">
+                    <div className="c3d-tile w-11 h-11 rounded-xl flex items-center justify-center text-slate-700 group-hover:!bg-none group-hover:!bg-slate-900 group-hover:text-white transition-colors duration-300 shrink-0">
                       <SocialIcon name={social.icon} />
                     </div>
 
@@ -329,47 +687,63 @@ export default function ContactPage() {
                   </a>
                 ))}
               </div>
-            </div>
+            </TiltCard>
 
             {/* AVAILABILITY */}
-            <div className="bg-slate-900 rounded-3xl p-8 text-white">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 bg-emerald-400 rounded-full" />
+            <TiltCard
+              className="bg-slate-900 rounded-3xl p-8 text-white"
+              variant="dark"
+              intensity={7}
+              delay={0.3}
+            >
+              <div className="c3d-z2 flex items-center gap-2">
+                <span className="relative flex w-2 h-2">
+                  <span className="c3d-ping absolute inset-0 bg-emerald-400 rounded-full" />
+                  <span className="relative w-2 h-2 bg-emerald-400 rounded-full" />
+                </span>
 
                 <p className="text-xs tracking-wide text-slate-300">
                   OPEN TO OPPORTUNITIES
                 </p>
               </div>
 
-              <h3 className="text-xl font-semibold mt-5">
+              <h3 className="c3d-z3 text-xl font-semibold mt-5">
                 Let's create something meaningful.
               </h3>
 
-              <p className="text-sm text-slate-400 leading-7 mt-4">
+              <p className="c3d-z1 text-sm text-slate-400 leading-7 mt-4">
                 Open to collaborations, projects, learning opportunities,
                 and conversations around technology and innovation.
               </p>
 
-              <div className="flex flex-wrap gap-2 mt-6">
+              <div className="c3d-z2 flex flex-wrap gap-2 mt-6">
                 {["Collaboration", "Projects", "Technology", "Networking"].map(
                   (item) => (
                     <span
                       key={item}
                       className="px-3 py-1.5 rounded-full border border-slate-700 text-xs text-slate-300"
+                      style={{
+                        boxShadow:
+                          "0 3px 0 #020617, inset 0 1px 0 rgba(255,255,255,.06)",
+                      }}
                     >
                       {item}
                     </span>
                   )
                 )}
               </div>
-            </div>
+            </TiltCard>
           </div>
 
           {/* RIGHT SIDE - CONTACT FORM */}
-          <div className="bg-white border border-slate-200 rounded-3xl p-8 md:p-10">
+          <TiltCard
+            className="bg-white border border-slate-200 rounded-3xl p-8 md:p-10 h-fit"
+            intensity={1.5}
+            delay={0.15}
+          >
 
             {/* FORM HEADER */}
-            <div className="mb-8">
+            <div className="c3d-z1 mb-8">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
                 Send a message
               </p>
@@ -404,7 +778,7 @@ export default function ContactPage() {
                   onChange={handleChange}
                   placeholder="Enter your name"
                   required
-                  className="w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-400 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-100 transition"
+                  className={fieldClass}
                 />
               </div>
 
@@ -425,7 +799,7 @@ export default function ContactPage() {
                   onChange={handleChange}
                   placeholder="you@example.com"
                   required
-                  className="w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-400 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-100 transition"
+                  className={fieldClass}
                 />
               </div>
 
@@ -446,7 +820,7 @@ export default function ContactPage() {
                   onChange={handleChange}
                   placeholder="What would you like to discuss?"
                   required
-                  className="w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-400 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-100 transition"
+                  className={fieldClass}
                 />
               </div>
 
@@ -467,14 +841,14 @@ export default function ContactPage() {
                   placeholder="Write your message here..."
                   required
                   rows={6}
-                  className="w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-400 outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-100 transition resize-y"
+                  className={`${fieldClass} resize-y`}
                 />
               </div>
 
               {/* SUBMIT */}
               <button
                 type="submit"
-                className="w-full flex items-center justify-center gap-2 bg-slate-900 text-white rounded-xl px-6 py-4 text-sm font-medium hover:bg-slate-700 transition-all"
+                className="c3d-btn w-full flex items-center justify-center gap-2 bg-slate-900 text-white rounded-xl px-6 py-4 text-sm font-medium hover:bg-slate-800"
               >
                 Send message
                 <Send size={16} />
@@ -485,7 +859,7 @@ export default function ContactPage() {
                 This form uses your email application to send a message.
               </p>
             </form>
-          </div>
+          </TiltCard>
         </div>
       </section>
 
@@ -506,7 +880,7 @@ export default function ContactPage() {
 
             <a
               href={`mailto:${EMAIL}`}
-              className="inline-flex items-center gap-2 text-sm font-medium text-slate-900 hover:text-slate-500 transition"
+              className="c3d-pill inline-flex items-center gap-2 text-sm font-medium text-slate-900 rounded-xl px-5 py-3"
             >
               Email me directly
               <ArrowUpRight size={17} />
