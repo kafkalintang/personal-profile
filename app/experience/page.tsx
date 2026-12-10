@@ -16,6 +16,8 @@ import {
   Wrench,
   Presentation,
   Globe,
+  ShieldCheck,
+  Layout,
 } from "lucide-react";
 
 const experiences = [
@@ -39,6 +41,23 @@ const experiences = [
   },
   {
     number: "02",
+    role: "Quality Assurance & Web Developer",
+    organization: "Batam Campus Expo (BCE) — IT Division",
+    type: "Event Committee",
+    period: "Nov 2026 — Feb 2027",
+    location: "Meisterstadt Pollux Habibie Batam",
+    description:
+      "Serving as part of the IT Division for Batam Campus Expo, contributing to both quality assurance and web development to ensure the event's digital platforms run smoothly and reliably.",
+    contributions: [
+      "Assigned as a member of the Quality Assurance (QA) team, responsible for supporting software testing and identifying potential bugs.",
+      "Developed the landing page for the BCE Closing Event.",
+      "Collaborated with the team to support the development and quality assurance of BCE's digital platforms.",
+    ],
+    tags: ["Quality Assurance", "Web Development", "Testing", "Team Collaboration"],
+    icon: ShieldCheck,
+  },
+  {
+    number: "03",
     role: "Project Exhibitor / Participant",
     organization: "International PBL Expo 2026",
     type: "Exhibition & Competition",
@@ -56,7 +75,7 @@ const experiences = [
     icon: Presentation,
   },
   {
-    number: "03",
+    number: "04",
     role: "Remote Administrative & Customer Support",
     organization: "PT MULYA PERKASA ANUGERAH",
     type: "Remote Work",
@@ -75,7 +94,7 @@ const experiences = [
     icon: Headphones,
   },
   {
-    number: "04",
+    number: "05",
     role: "Programming Division Member",
     organization: "Batam Linux User Group (BLUG)",
     type: "Student Organization",
@@ -92,13 +111,13 @@ const experiences = [
     icon: Code2,
   },
   {
-    number: "05",
+    number: "06",
     role: "Student Member",
     organization:
       "ITERATI — The Institution of Engineering Technicians and Engineering Technologists",
     type: "Professional Organization",
     period: "2024 — Present",
-    location: "Politeknik Negeri Batam, Indonesia",
+    location: "International Student Engineer Community",
     description:
       "A student member of a professional engineering institution focused on engineering technicians and technologists, supporting technical development, professional growth, and connection within the engineering and technology community.",
     contributions: [
@@ -110,7 +129,7 @@ const experiences = [
     icon: Wrench,
   },
   {
-    number: "06",
+    number: "07",
     role: "GDSC Member",
     organization: "Google for Developers Community",
     type: "Technology Community",
@@ -168,6 +187,11 @@ const fadeUpItem = {
   },
 };
 
+/* Helper: highlight cards that should stand out */
+const isHighlighted = (organization: string) =>
+  organization === "International PBL Expo 2026" ||
+  organization.startsWith("Batam Campus Expo");
+
 export default function ExperiencePage() {
   return (
     <main className="min-h-screen bg-[#f8fafc] overflow-hidden relative">
@@ -192,6 +216,10 @@ export default function ExperiencePage() {
       <div
         aria-hidden
         className="pointer-events-none absolute top-[40%] -left-32 h-[350px] w-[350px] rounded-full bg-indigo-200/30 blur-3xl z-0"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute bottom-[20%] -right-24 h-[300px] w-[300px] rounded-full bg-emerald-200/20 blur-3xl z-0"
       />
 
       {/* HERO */}
@@ -339,6 +367,7 @@ export default function ExperiencePage() {
           <div className="space-y-12">
             {experiences.map((experience, index) => {
               const Icon = experience.icon;
+              const highlighted = isHighlighted(experience.organization);
 
               return (
                 <motion.article
@@ -374,7 +403,7 @@ export default function ExperiencePage() {
                     }}
                     transition={{ duration: 0.3 }}
                     className={`bg-white border rounded-3xl p-7 md:p-9 hover:border-slate-300 transition-colors duration-300 ${
-                      experience.organization === "International PBL Expo 2026"
+                      highlighted
                         ? "border-sky-200/80 ring-1 ring-sky-100/60"
                         : "border-slate-200"
                     }`}
@@ -384,8 +413,7 @@ export default function ExperiencePage() {
                       <div className="flex items-center gap-3">
                         <span
                           className={`px-3 py-1.5 rounded-full text-xs font-medium border ${
-                            experience.organization ===
-                            "International PBL Expo 2026"
+                            highlighted
                               ? "bg-sky-50 text-sky-700 border-sky-200/60"
                               : "bg-slate-100 text-slate-700 border-slate-200/60"
                           }`}
