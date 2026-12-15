@@ -1,5 +1,4 @@
 "use client";
-
 import Image from "next/image";
 import { useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
@@ -174,7 +173,7 @@ export default function AboutPage() {
       {/* HERO */}
       <section className="relative max-w-7xl mx-auto px-6 md:px-12 pt-20 md:pt-28 pb-20">
         <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-14 lg:gap-20 items-center">
-          
+
           {/* INTRO */}
           <motion.div
             initial="hidden"
@@ -246,10 +245,10 @@ export default function AboutPage() {
           {/* INTERACTIVE 3D LANYARD / ID CARD */}
           {/* ========================================= */}
           <div className="relative w-full max-w-md mx-auto flex justify-center min-h-[600px]">
-            
+
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-sky-200/50 rounded-full blur-3xl animate-[pulseGlow_6s_ease-in-out_infinite] pointer-events-none" />
 
-            <div 
+            <div
               ref={containerRef}
               onMouseMove={handleMouseMove}
               onMouseLeave={handleMouseLeave}
@@ -282,15 +281,15 @@ export default function AboutPage() {
                     }}
                     className="relative flex flex-col items-center"
                   >
-                    
+
                     <div className="relative flex flex-col items-center z-10">
-                      
+
                       {/* TALI LANYARD */}
-                      <div 
+                      <div
                         className="absolute bottom-[100%] w-8 bg-slate-900 flex justify-center shadow-2xl border-x border-slate-700 overflow-hidden"
-                        style={{ 
-                          height: "calc(50vh + 400px)", 
-                          marginBottom: "10px" 
+                        style={{
+                          height: "calc(50vh + 400px)",
+                          marginBottom: "10px"
                         }}
                       >
                         <div className="absolute inset-0 flex items-center justify-center">
@@ -318,7 +317,7 @@ export default function AboutPage() {
                         className="relative bg-white w-56 md:w-64 h-[380px] md:h-[420px] rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] border border-slate-200 p-2 -mt-1 overflow-hidden"
                         style={{ transform: "translateZ(30px)" }}
                       >
-                        
+
                         {/* Header Kartu */}
                         <div className="w-full bg-slate-900 text-white text-[10px] font-bold text-center py-1.5 rounded-t-xl tracking-widest mb-2 z-10 relative overflow-hidden">
                           <motion.span
@@ -340,7 +339,7 @@ export default function AboutPage() {
                             className="object-contain object-top"
                             sizes="(max-width: 768px) 100vw, 300px"
                           />
-                          
+
                           <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent pointer-events-none animate-[shimmer_4s_ease-in-out_infinite]" />
 
                           <motion.div
